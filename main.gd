@@ -1,8 +1,8 @@
 extends Node3D
 
-const PLAYER_SCRIPT = preload("res://scripts/player.gd")
-const BOT_SCRIPT = preload("res://scripts/bot.gd")
-const HUD_SCRIPT = preload("res://scripts/hud.gd")
+const PLAYER_SCRIPT = preload("res://player.gd")
+const BOT_SCRIPT = preload("res://bot.gd")
+const HUD_SCRIPT = preload("res://hud.gd")
 const WORLD_SIZE := 240.0
 const BOT_COUNT := 19
 
