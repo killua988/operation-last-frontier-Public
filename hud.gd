@@ -140,12 +140,20 @@ func show_result(won: bool,kills: int) -> void:
     panel.size = Vector2(440,260)
     root.add_child(panel)
     var label := Label.new()
-    label.text = ("VICTORY" if won else "MISSION FAILED") + "\n\nKILLS: %d\n\nClose and restart the game to play again." % kills
-    label.set_anchors_preset(Control.PRESET_FULL_RECT)
+    label.text = ("VICTORY" if won else "MISSION FAILED") + "\n\nKILLS: %d" % kills
+    label.position = Vector2(0, 12)
+    label.size = Vector2(440, 170)
     label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     label.add_theme_font_size_override("font_size",27)
     panel.add_child(label)
+    var restart := Button.new()
+    restart.text = "PLAY AGAIN"
+    restart.position = Vector2(120, 190)
+    restart.size = Vector2(200, 48)
+    restart.add_theme_font_size_override("font_size", 22)
+    panel.add_child(restart)
+    restart.pressed.connect(func(): get_tree().reload_current_scene())
 
 func _input(event: InputEvent) -> void:
     if event is InputEventScreenTouch:
